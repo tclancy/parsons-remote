@@ -437,7 +437,7 @@ class TestNoGitHubExpressionsInsideRunBlocks:
           otherwise.
         * It **cannot be fixed from a reviewable PR**. Editing
           `claude-code-review.yml` triggers the *workflow validation skip* this
-          repo documents in `CLAUDE.md` and `GLOSSARY.md`: the run goes green
+          repo documents in `AGENTS.md` and `GLOSSARY.md`: the run goes green
           having reviewed nothing. So the fix needs Tom's explicit approval and
           is proved by the PR after it.
 
