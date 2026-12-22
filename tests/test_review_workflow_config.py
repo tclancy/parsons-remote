@@ -26,14 +26,14 @@ from pathlib import Path
 import pytest
 
 WORKFLOW = Path(__file__).resolve().parents[1] / ".github" / "workflows" / "claude-code-review.yml"
-AGENT_DOC = Path(__file__).resolve().parents[1] / "CLAUDE.md"
+AGENT_DOC = Path(__file__).resolve().parents[1] / "AGENTS.md"
 GLOSSARY = Path(__file__).resolve().parents[1] / "GLOSSARY.md"
 
 #: Every run of this workflow that concluded `success` without reviewing
 #: anything, because the action found the branch copy of the workflow differed
 #: from the default branch's. Re-derived from the Actions API on 2026-10-22,
 #: all 25 runs: these three are the *only* greens, and there are no real
-#: reviews. `CLAUDE.md` carries the full table; the guard below asserts the two
+#: reviews. `AGENTS.md` carries the full table; the guard below asserts the two
 #: stay in step, so adding a fourth instance cannot leave the prose behind.
 WORKFLOW_VALIDATION_SKIP_RUNS = {
     "30537851656": 3,  # claude/review-gate-inline-comments, 1,695 ms
@@ -58,7 +58,7 @@ FIRST_REAL_REVIEW_RUN = "39897838521"
 SKIP_DURATIONS_MS = {"30537851656": 1695, "35360053668": 1616, "36484572525": 1625}
 
 #: Every conclusion the 25 runs produced, re-derived 2026-10-22. Shared with
-#: the table in `CLAUDE.md` so a count cannot drift in prose: a review round
+#: the table in `AGENTS.md` so a count cannot drift in prose: a review round
 #: found that raising `skipped` from 21 to 99 in the document left the suite
 #: green, because nothing read that cell.
 RUN_TOTALS = {"skipped": 21, "success": len(WORKFLOW_VALIDATION_SKIP_RUNS), "failure": 1}
@@ -331,7 +331,7 @@ class TestTheWorkflowValidationSkipStaysDocumented:
     """
 
     def test_the_agent_doc_exists(self):
-        assert AGENT_DOC.is_file(), f"CLAUDE.md not found: {AGENT_DOC}"
+        assert AGENT_DOC.is_file(), f"AGENTS.md not found: {AGENT_DOC}"
 
     def test_the_agent_doc_names_the_log_line_to_grep_for(self):
         """A reader who has the green check needs the string, not a paraphrase."""
@@ -486,7 +486,7 @@ class TestTheWorkflowValidationSkipStaysDocumented:
         assert "Known stale copy" in body
         assert "all 14 recorded runs" in WORKFLOW.read_text(), (
             "the workflow comment no longer carries the superseded reading — "
-            "drop the 'Known stale copy' section from CLAUDE.md"
+            "drop the 'Known stale copy' section from AGENTS.md"
         )
 
     def test_the_glossary_owns_the_term(self):
@@ -504,9 +504,9 @@ class TestTheWorkflowValidationSkipStaysDocumented:
         assert "anti-tamper validation" in body
         # Deliberately does NOT assert a count. The row used to restate "all
         # three of this repo's success runs", which is a fourth copy of one
-        # number in a second file — rot the guards cannot see. CLAUDE.md owns
+        # number in a second file — rot the guards cannot see. AGENTS.md owns
         # the evidence; the row points at it.
-        assert "CLAUDE.md" in body
+        assert "AGENTS.md" in body
 
 
 #: Comment bodies from this repo, as VERBATIM slices of the real thing with our
